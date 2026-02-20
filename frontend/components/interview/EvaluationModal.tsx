@@ -8,9 +8,10 @@ interface EvaluationModalProps {
   onClose: () => void;
   candidateName: string;
   score: number;
+  evaluationData: any;
 }
 
-const EvaluationModal = ({ isOpen, onClose, candidateName, score }: EvaluationModalProps) => {
+const EvaluationModal = ({ isOpen, onClose, candidateName, score, evaluationData }: EvaluationModalProps) => {
   if (!isOpen) return null;
 
   // Simulated AI evaluation data based on score
@@ -123,7 +124,7 @@ const EvaluationModal = ({ isOpen, onClose, candidateName, score }: EvaluationMo
         <div className="p-6 border-t border-gray-50 bg-gray-50/30 flex justify-end gap-3">
             <Button variant="ghost" onClick={onClose} className="font-bold text-black/50 hover:text-black">Close</Button>
             <Button 
-                onClick={() => generateEvaluationPDF({ name: candidateName, score })}
+                onClick={() => evaluationData && generateEvaluationPDF(candidateName, score, evaluationData)}
                 className="bg-orange-500 text-white font-bold rounded-xl hover:bg-orange-600"
             >
                 Download PDF Report

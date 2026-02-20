@@ -358,6 +358,7 @@ export default function ResultsPage({ params: paramsPromise }: { params: Promise
         onClose={() => setIsModalOpen(false)} 
         candidateName={selectedCandidate?.name || ''} 
         score={selectedCandidate?.score || 0} 
+        evaluationData={evaluation}
       />
     </div>
   );
